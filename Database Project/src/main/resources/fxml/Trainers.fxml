@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.control.PasswordField?> <VBox spacing="10" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="model.TrainersController">
+    <padding>
+        <Insets bottom="10" left="10" right="10" top="10" />
+    </padding>
+
+    <TableView fx:id="tblTrainers" prefHeight="300">
+        <columns>
+            <TableColumn fx:id="colTrainerId" prefWidth="50" text="ID" />
+            <TableColumn fx:id="colTrainerName" prefWidth="150" text="Name" />
+            <TableColumn fx:id="colTrainerSpecialty" prefWidth="150" text="Specialty" />
+            <TableColumn fx:id="colTrainerEmail" prefWidth="200" text="Email" />
+            <TableColumn fx:id="colTrainerPhone" prefWidth="120" text="Phone" />
+            <TableColumn fx:id="colTrainerStatus" prefWidth="100" text="Status" />
+            <TableColumn fx:id="colTrainerUsername" prefWidth="100" text="Username" />
+        </columns>
+    </TableView>
+
+    <GridPane hgap="10" vgap="10">
+        <Label text="Name:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <TextField fx:id="txtTrainerName" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+        <Label text="Specialty:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <TextField fx:id="txtTrainerSpecialty" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+        <Label text="Email:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+        <TextField fx:id="txtTrainerEmail" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+        <Label text="Phone:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+        <TextField fx:id="txtTrainerPhone" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+        <Label text="Status:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+        <ComboBox fx:id="comboTrainerStatus" GridPane.columnIndex="1" GridPane.rowIndex="4">
+            <items>
+                <FXCollections fx:factory="observableArrayList">
+                    <String fx:value="Available" />
+                    <String fx:value="Unavailable" />
+                </FXCollections>
+            </items>
+        </ComboBox>
+
+        <Label text="Username:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+        <TextField fx:id="txtTrainerFormUsername" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+
+        <Label text="Password:" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+        <PasswordField fx:id="txtTrainerFormPassword" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+        <columnConstraints>
+            <ColumnConstraints />
+            <ColumnConstraints />
+        </columnConstraints>
+        <rowConstraints>
+            <RowConstraints /> <RowConstraints /> <RowConstraints /> <RowConstraints /> <RowConstraints /> <RowConstraints /> <RowConstraints /> </rowConstraints>
+    </GridPane>
+
+    <HBox alignment="CENTER_RIGHT" spacing="10">
+        <Button fx:id="btnAddTrainer" text="Add" />
+        <Button fx:id="btnUpdateTrainer" text="Update" />
+        <Button fx:id="btnDeleteTrainer" text="Delete" />
+    </HBox>
+</VBox>

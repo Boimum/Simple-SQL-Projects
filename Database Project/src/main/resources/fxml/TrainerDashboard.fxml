@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.Button?>
+<?import java.time.LocalDate?>
+<?import java.time.LocalTime?>
+
+
+<ScrollPane fitToWidth="true" fitToHeight="true" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="model.TrainerDashboardController">
+    <content>
+        <VBox spacing="20.0" alignment="TOP_CENTER">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+            <children>
+                <HBox alignment="CENTER" spacing="20"> <children>
+                    <Label fx:id="lblTrainerWelcome" text="Welcome, Trainer!">
+                        <font>
+                            <Font name="System Bold" size="20.0" />
+                        </font>
+                    </Label>
+                    <Button fx:id="btnLogout" text="Logout" onAction="#handleLogout"/> </children>
+                    <padding>
+                        <Insets top="5" bottom="5" left="20" right="20"/>
+                    </padding>
+                </HBox>
+
+
+                <VBox spacing="10.0">
+                    <children>
+                        <Label text="My Upcoming/Assigned Sessions:">
+                            <font>
+                                <Font name="System Bold" size="16.0" />
+                            </font>
+                        </Label>
+                        <TableView fx:id="tblTrainerSessions" prefHeight="200.0">
+                            <columns>
+                                <TableColumn fx:id="colSessionDate" prefWidth="100.0" text="Date" />
+                                <TableColumn fx:id="colSessionTime" prefWidth="80.0" text="Time" />
+                                <TableColumn fx:id="colSessionMemberName" prefWidth="150.0" text="Member" />
+                                <TableColumn fx:id="colSessionPlanDescription" prefWidth="200.0" text="Plan" />
+                                <TableColumn fx:id="colSessionStatus" prefWidth="100.0" text="Status" />
+                            </columns>
+                        </TableView>
+                    </children>
+                </VBox>
+
+                <VBox spacing="10.0">
+                    <children>
+                        <Label text="My Workout Plans:">
+                            <font>
+                                <Font name="System Bold" size="16.0" />
+                            </font>
+                        </Label>
+                        <TableView fx:id="tblTrainerWorkoutPlans" prefHeight="200.0">
+                            <columns>
+                                <TableColumn fx:id="colPlanDescription" prefWidth="250.0" text="Description" />
+                                <TableColumn fx:id="colPlanDifficulty" prefWidth="100.0" text="Difficulty" />
+                                <TableColumn fx:id="colPlanDuration" prefWidth="100.0" text="Duration (min)" />
+                            </columns>
+                        </TableView>
+                    </children>
+                </VBox>
+
+            </children>
+        </VBox>
+    </content>
+</ScrollPane>

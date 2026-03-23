@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.HBox?> <BorderPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="model.MemberDashboardController">
+    <top>
+        <VBox alignment="CENTER" spacing="5.0" style="-fx-background-color: #f0f0f0; -fx-padding: 15;">
+            <children>
+                <HBox alignment="CENTER" spacing="20"> <children>
+                    <Label text="Welcome to Your Dashboard!">
+                        <font>
+                            <Font name="System Bold" size="24.0" />
+                        </font>
+                    </Label>
+                    <Button fx:id="btnLogout" text="Logout" onAction="#handleLogout"/> </children>
+                    <padding>
+                        <Insets top="5" bottom="5" left="20" right="20"/>
+                    </padding>
+                </HBox>
+                <Label fx:id="lblWelcomeMessage">
+                    <font>
+                        <Font size="18.0" />
+                    </font>
+                </Label>
+            </children>
+        </VBox>
+    </top>
+    <center>
+        <TabPane fx:id="memberTabPane" tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+                <Tab text="My Overview">
+                    <content>
+                        <VBox alignment="TOP_LEFT" spacing="15.0" style="-fx-padding: 20;">
+                            <children>
+                                <Label text="Your Current Membership Details:">
+                                    <font>
+                                        <Font name="System Bold" size="16.0" />
+                                    </font>
+                                </Label>
+                                <Label fx:id="lblMembershipStatus" text="Status: -" />
+                                <Label fx:id="lblExpiryDate" text="Expires on: -" />
+                                <Label fx:id="lblMembershipType" text="Type: -" />
+
+                                <Label text="Your Next Upcoming Session:">
+                                    <font>
+                                        <Font name="System Bold" size="16.0" />
+                                    </font>
+                                </Label>
+                                <Label fx:id="lblNextSessionInfo" text="No upcoming sessions." />
+                            </children>
+                        </VBox>
+                    </content>
+                </Tab>
+                <Tab text="My Memberships">
+                    <content>
+                        <VBox spacing="10" style="-fx-padding: 10;">
+                            <Label text="Your Membership History:" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                            <TableView fx:id="tblMyMemberships" prefHeight="300.0">
+                                <columns>
+                                    <TableColumn fx:id="colMyMembershipStartDate" prefWidth="120.0" text="Start Date"/>
+                                    <TableColumn fx:id="colMyMembershipEndDate" prefWidth="120.0" text="End Date"/>
+                                    <TableColumn fx:id="colMyMembershipTypeFromList" prefWidth="150.0" text="Type"/>
+                                    <TableColumn fx:id="colMyMembershipStatusFromList" prefWidth="100.0" text="Status"/>
+                                </columns>
+                            </TableView>
+                        </VBox>
+                    </content>
+                </Tab>
+                <Tab text="My Sessions">
+                    <content>
+                        <VBox spacing="10" style="-fx-padding: 10;">
+                            <Label text="Your Workout Sessions:" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                            <TableView fx:id="tblMySessions" prefHeight="300.0">
+                                <columns>
+                                    <TableColumn fx:id="colMySessionDate" prefWidth="120.0" text="Date"/>
+                                    <TableColumn fx:id="colMySessionTime" prefWidth="100.0" text="Time"/>
+                                    <TableColumn fx:id="colMySessionTrainer" prefWidth="150.0" text="Trainer"/>
+                                    <TableColumn fx:id="colMySessionPlan" prefWidth="200.0" text="Workout Plan"/>
+                                    <TableColumn fx:id="colMySessionStatus" prefWidth="100.0" text="Status"/>
+                                </columns>
+                            </TableView>
+                        </VBox>
+                    </content>
+                </Tab>
+                <Tab text="My Profile">
+                    <content>
+                        <VBox spacing="10" style="-fx-padding: 20;">
+                            <Label text="My Profile Information" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                            <GridPane hgap="10" vgap="10"> <Label text="Name:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                <TextField fx:id="txtProfileName" editable="false" GridPane.rowIndex="0" GridPane.columnIndex="1"/> <Label text="Email:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                <TextField fx:id="txtProfileEmail" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                                <Label text="Phone:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                <TextField fx:id="txtProfilePhone" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                                <Label text="Address:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                                <TextField fx:id="txtProfileAddress" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                                <Button fx:id="btnUpdateProfile" text="Update My Info" GridPane.rowIndex="4" GridPane.columnIndex="1"/> <columnConstraints>
+                                    <ColumnConstraints />
+                                    <ColumnConstraints />
+                                </columnConstraints>
+                                <rowConstraints>
+                                    <RowConstraints />
+                                    <RowConstraints />
+                                    <RowConstraints />
+                                    <RowConstraints />
+                                    <RowConstraints />
+                                </rowConstraints>
+                            </GridPane>
+                        </VBox>
+                    </content>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+</BorderPane>
